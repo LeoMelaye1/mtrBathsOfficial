@@ -21,6 +21,26 @@ function lastAdClick() {
     } catch (e) { return {}; }
 }
 
+// --- GOOGLE CALL TRACKING: STICKY "CALL NOW" BUTTON ---
+// For a visitor from a Google ad, Google's tag swaps (916) 892-0745 for a Google forwarding
+// number in every link that shows the number, so a call of 60+ seconds counts in Google Ads
+// ("Call ((916) 892-0745) (3)"). The sticky mobile button shows no number, so Google skips it
+// and it would dial the real number with no tracking: give it the forwarding number too.
+(function keepCallButtonOnGoogleNumber() {
+    const REAL = 'tel:+19168920745';
+    function sync() {
+        const swapped = [...document.querySelectorAll('a[href^="tel:"]:not(.mobile-call-btn)')]
+            .map(a => a.getAttribute('href')).find(h => h && h !== REAL);
+        if (!swapped) return false;
+        document.querySelectorAll('a.mobile-call-btn').forEach(b => b.setAttribute('href', swapped));
+        return true;
+    }
+    if (sync()) return;
+    const watch = new MutationObserver(() => { if (sync()) watch.disconnect(); });
+    watch.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['href'] });
+    setTimeout(() => watch.disconnect(), 60000);
+})();
+
 document.addEventListener('DOMContentLoaded', function() {
     
     // --- ACCORDION FUNCTIONALITY ---
