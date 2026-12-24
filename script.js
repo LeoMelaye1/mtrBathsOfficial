@@ -159,7 +159,7 @@ const combinedProjectDetails = `Project: ${projectDetails}`;
                     budget: '',
                     timeline: 'ASAP - Promo',
                     features: '',
-                    reason: 'Claimed $1,500 Off Offer (New Year's)',
+                    reason: "Claimed $3,000 Off Offer (New Year's)",
                     zip_code: ''
                 };
                 
